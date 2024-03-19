@@ -23,7 +23,7 @@ static int get_new_size(char *str)
     return count;
 }
 
-static int fill_new_str(char *buffer, char *new, int j)
+static void fill_new_str(char *buffer, char *new, int j)
 {
     for (int i = 0; buffer[i] != '\0'; ++i){
         if (!is_special(buffer[i]))

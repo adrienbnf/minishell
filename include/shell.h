@@ -45,5 +45,6 @@ char *delete_line_return(char *);
 int error_name_var(char **);
 int is_special(char);
 char *delim_specials(char *);
+int handle_command(char **, char ***, int);
 
 #endif /* MY_H_ */
