@@ -27,10 +27,10 @@ int main(int ac, char **av, char **env)
         return 84;
     if (isatty(0))
         while (!exited)
-            ret = loop_shell_tty(&env, &exited, ret);
+            ret = loop_shell_tty(&env, ret);
     else {
         while (1){
-            ret = loop_shell(&env, &exited, ret);
+            ret = loop_shell(&env, ret);
         }
     }
     return ret;

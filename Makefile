@@ -12,13 +12,16 @@ SRC	:=	src/main.c			\
 		src/cd_tools.c 	 	\
 		src/env_tools.c	 	\
 		src/my_input.c 		\
+		src/handle_command.c 	\
+		src/delim_specials.c 	\
+		src/specials_management.c	\
 		src/delete_line_return.c	\
 
 OBJ	:=	${SRC:.c=.o}
 
 NAME	:=	mysh
 
-CFLAGS	:= 	-Wall -Wextra
+CFLAGS	:= 	-Wall -Wextra -g3
 
 LDFLAGS	:=	-Llib -lmy
 

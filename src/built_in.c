@@ -34,9 +34,8 @@ static int cd_built_in(char **command, char ***env)
     return 0;
 }
 
-static void exit_built_in(int *exited, int ret)
+static void exit_built_in(int ret)
 {
-    *exited = 1;
     mini_printf("exit\n");
     exit(ret);
 }
@@ -73,7 +72,7 @@ static int unsetenv_built_in(char **command, char ***env)
     return 0;
 }
 
-int execute_built_in(char **command, char ***env, int *exited, int ret)
+int execute_built_in(char **command, char ***env, int ret)
 {
     if (!my_strcmp(command[0], "cd"))
         return cd_built_in(command, env);
@@ -82,7 +81,7 @@ int execute_built_in(char **command, char ***env, int *exited, int ret)
     if (!my_strcmp(command[0], "setenv"))
         return setenv_built_in(command, env);
     if (!my_strcmp(command[0], "exit"))
-        exit_built_in(exited, ret);
+        exit_built_in(ret);
     if (!my_strcmp(command[0], "env") && command[1] == NULL)
         return env_built_in(*env);
     return 84;

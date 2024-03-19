@@ -29,9 +29,9 @@ char *my_strdup(char const *);
 char *my_strcat(char *, char *);
 int my_strcmp(char const *, char const *);
 int my_lenarray(char **);
-int loop_shell(char ***, int *, int);
-int loop_shell_tty(char ***, int *, int);
-int execute_built_in(char **, char ***, int *, int);
+int loop_shell(char ***, int);
+int loop_shell_tty(char ***, int);
+int execute_built_in(char **, char ***, int);
 int error_cd(char **, char **);
 int my_input(char **, char *);
 char *find_path(char *, char **);
@@ -43,5 +43,7 @@ int remove_variable(char *, char ***);
 int go_old_pwd(char ***);
 char *delete_line_return(char *);
 int error_name_var(char **);
+int is_special(char);
+char *delim_specials(char *);
 
 #endif /* MY_H_ */
