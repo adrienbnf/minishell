@@ -15,6 +15,7 @@ SRC	:=	src/main.c			\
 		src/handle_command.c 	\
 		src/delim_specials.c 	\
 		src/specials_management.c	\
+		src/manage_redirections.c 	\
 		src/delete_line_return.c	\
 
 OBJ	:=	${SRC:.c=.o}

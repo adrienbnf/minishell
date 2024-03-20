@@ -29,6 +29,7 @@ char *my_strdup(char const *);
 char *my_strcat(char *, char *);
 int my_strcmp(char const *, char const *);
 int my_lenarray(char **);
+char *my_strconcat(char *, char *);
 int loop_shell(char ***, int);
 int loop_shell_tty(char ***, int);
 int execute_built_in(char **, char ***, int);
@@ -46,5 +47,8 @@ int error_name_var(char **);
 int is_special(char);
 char *delim_specials(char *);
 int handle_command(char **, char ***, int);
+char **get_specials(char *);
+int manage_redirection(char **, char **, char ***, int);
+int error_specials(char *);
 
 #endif /* MY_H_ */

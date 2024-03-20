@@ -15,6 +15,7 @@ SRC	=	mini_printf.c	\
 		my_lenarray.c\
 		my_strdup.c\
 		my_puterror.c\
+		my_strconcat.c\
 
 OBJ	=	$(SRC:.c=.o)
 
