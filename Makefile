@@ -14,6 +14,7 @@ SRC	:=	src/main.c			\
 		src/my_input.c 		\
 		src/handle_command.c 	\
 		src/delim_specials.c 	\
+		src/part_of_array.c \
 		src/specials_management.c	\
 		src/manage_redirections.c 	\
 		src/delete_line_return.c	\
