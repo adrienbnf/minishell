@@ -56,6 +56,29 @@ static void put_in_file(int input_fd, int fd_file)
     write(fd_file, buffer, my_strlen(buffer));
 }
 
+static int db_right_redir_func(char **line, char ***env, int *data)
+{
+    int fd_ptr = 0;
+    char **path = my_str_to_word_array(line[data[1] + 1], " \t");
+    int pid = 0;
+    int fd[2];
+    int status = 0;
+    char **line_part = part_of_array(line, data[1], data[1]);
+    char *redir[] = {NULL};
+    int stock[3] = {data[0], 0, 0};
+
+    pipe(fd);
+    stock[1] = fd[0];
+    stock[2] = fd[1];
+    fd_ptr = open(path[0], O_CREAT | O_APPEND | O_WRONLY, S_IRGRP | S_IROTH
+    | S_IRUSR | S_IWUSR);
+    pid = write_command(line_part, redir, env, stock);
+    waitpid(pid, &status, 0);
+    put_in_file(fd[0], fd_ptr);
+    close(fd_ptr);
+    return WEXITSTATUS(status);
+}
+
 static int right_redir_func(char **line, char ***env, int *data)
 {
     int fd_ptr = 0;
@@ -103,13 +126,11 @@ static int pipe_func(char **line, char **redir, char ***env, int *data)
     return choose_exit_status(status[0], status[1]);
 }
 
-int manage_redirection(char **line, char **redirections, char ***env, int ret)
+int loop_redir(char **line, char **redirections, char ***env, int ret)
 {
     int ret_val = 0;
     int data[2] = {ret, 0};
 
-    if (my_lenarray(redirections) == 0)
-        return handle_command(my_str_to_word_array(line[0], " \t"), env, ret);
     for (int i = 0; redirections[i] != NULL; ++i){
         data[1] = i;
         if (!my_strcmp(redirections[i], "|")){
@@ -120,6 +141,20 @@ int manage_redirection(char **line, char **redirections, char ***env, int ret)
             ret_val = right_redir_func(line, env, data);
             return ret_val;
         }
+        if (!my_strcmp(redirections[i], ">>")){
+            ret_val = db_right_redir_func(line, env, data);
+            return ret_val;
+        }
     }
+    return ret_val;
+}
+
+int manage_redirection(char **line, char **redirections, char ***env, int ret)
+{
+    int ret_val = 0;
+
+    if (my_lenarray(redirections) == 0)
+        return handle_command(my_str_to_word_array(line[0], " \t"), env, ret);
+    ret_val = loop_redir(line, redirections, env, ret);
     return ret_val;
 }

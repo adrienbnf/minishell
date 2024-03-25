@@ -51,5 +51,6 @@ char **get_specials(char *);
 int manage_redirection(char **, char **, char ***, int);
 int error_specials(char *);
 char **part_of_array(char **, int, int);
+int loop_redir(char **, char **, char ***, int);
 
 #endif /* MY_H_ */
