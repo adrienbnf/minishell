@@ -48,6 +48,37 @@ static int write_command(char **line, char **redir, char ***env, int *stock)
     return pid_child;
 }
 
+static void put_in_file(int input_fd, int fd_file)
+{
+    char buffer[32000];
+
+    read(input_fd, buffer, 31999);
+    write(fd_file, buffer, my_strlen(buffer));
+}
+
+static int right_redir_func(char **line, char ***env, int *data)
+{
+    int fd_ptr = 0;
+    char **path = my_str_to_word_array(line[data[1] + 1], " \t");
+    int pid = 0;
+    int fd[2];
+    int status = 0;
+    char **line_part = part_of_array(line, data[1], data[1]);
+    char *redir[] = {NULL};
+    int stock[3] = {data[0], 0, 0};
+
+    pipe(fd);
+    stock[1] = fd[0];
+    stock[2] = fd[1];
+    fd_ptr = open(path[0], O_CREAT | O_TRUNC | O_WRONLY, S_IRGRP | S_IROTH
+    | S_IRUSR | S_IWUSR);
+    pid = write_command(line_part, redir, env, stock);
+    waitpid(pid, &status, 0);
+    put_in_file(fd[0], fd_ptr);
+    close(fd_ptr);
+    return WEXITSTATUS(status);
+}
+
 static int pipe_func(char **line, char **redir, char ***env, int *data)
 {
     int pid1 = 0;
@@ -83,6 +114,10 @@ int manage_redirection(char **line, char **redirections, char ***env, int ret)
         data[1] = i;
         if (!my_strcmp(redirections[i], "|")){
             ret_val = pipe_func(line, redirections, env, data);
+            return ret_val;
+        }
+        if (!my_strcmp(redirections[i], ">")){
+            ret_val = right_redir_func(line, env, data);
             return ret_val;
         }
     }
