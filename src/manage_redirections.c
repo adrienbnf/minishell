@@ -97,7 +97,8 @@ static int right_redir_func(char **line, char ***env, int *data)
     | S_IRUSR | S_IWUSR);
     pid = write_command(line_part, redir, env, stock);
     waitpid(pid, &status, 0);
-    put_in_file(fd[0], fd_ptr);
+    if (WEXITSTATUS(status) == 0)
+        put_in_file(fd[0], fd_ptr);
     close(fd_ptr);
     return WEXITSTATUS(status);
 }
@@ -133,18 +134,12 @@ int loop_redir(char **line, char **redirections, char ***env, int ret)
 
     for (int i = 0; redirections[i] != NULL; ++i){
         data[1] = i;
-        if (!my_strcmp(redirections[i], "|")){
-            ret_val = pipe_func(line, redirections, env, data);
-            return ret_val;
-        }
-        if (!my_strcmp(redirections[i], ">")){
-            ret_val = right_redir_func(line, env, data);
-            return ret_val;
-        }
-        if (!my_strcmp(redirections[i], ">>")){
-            ret_val = db_right_redir_func(line, env, data);
-            return ret_val;
-        }
+        if (!my_strcmp(redirections[i], "|"))
+            return pipe_func(line, redirections, env, data);
+        if (!my_strcmp(redirections[i], ">"))
+            return right_redir_func(line, env, data);
+        if (!my_strcmp(redirections[i], ">>"))
+            return db_right_redir_func(line, env, data);
     }
     return ret_val;
 }
