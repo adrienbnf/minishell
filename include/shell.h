@@ -7,6 +7,7 @@
 
 #ifndef MY_H_
     #define MY_H_
+    #define UNUSED(x) (void)(x)
     #include <stddef.h>
     #include <unistd.h>
     #include <sys/wait.h>
@@ -49,7 +50,6 @@ char *delim_specials(char *);
 int handle_command(char **, char ***, int);
 char **get_specials(char *);
 int manage_redirection(char **, char **, char ***, int);
-int error_specials(char *);
 char **part_of_array(char **, int, int);
 int loop_redir(char **, char **, char ***, int);
 
