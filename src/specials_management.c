@@ -55,11 +55,6 @@ static void fill_array_specials(char **specials, char *buffer)
     }
 }
 
-int error_specials(char *buffer)
-{
-    return 0;
-}
-
 char **get_specials(char *buffer)
 {
     char **specials = malloc(sizeof(char *) * (nb_specials(buffer) + 1));

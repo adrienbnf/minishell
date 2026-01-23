@@ -20,6 +20,7 @@ int len_array(char **array)
 
 int main(int ac, char **av, char **env)
 {
+    UNUSED(av);
     int ret = 0;
     int exited = 0;
 
